@@ -1,1 +1,16 @@
-{}
+{
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "compute_capability": "12.0",
+  "sm_count": 36,
+  "vram_total_gb": 15.93,
+  "pytorch_version": "2.11.0+cu128",
+  "cuda_version": "12.8",
+  "triton_version": "3.9.0",
+  "os_platform": "Windows 10",
+  "empirical_bw_gb_s": 385.83,
+  "empirical_bf16_tflops": 48.97,
+  "empirical_fp16_tflops": 49.37,
+  "empirical_fp8_tflops": 99.15,
+  "ridge_bf16_flops_per_byte": 126.92,
+  "ridge_fp8_flops_per_byte": 256.98
+}
