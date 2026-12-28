@@ -30,6 +30,7 @@
 3. **PyTorch 2.11 Windows GQA 静默回退陷阱**：默认调用 `F.scaled_dot_product_attention(..., enable_gqa=True)` 在 Windows 上因 `cuDNN attention has been runtime disabled` 回退至 `MATH` 核，导致 `16K` 耗时从 `0.169 ms` 暴涨至 `17.67 ms`（慢 **104×**），`128K` 直接 OOM。
 4. **半拆分位打包 + 紧凑广播优化 INT4 核**：将低/高半区（`0..255` / `256..511`）打包进同一字节高低 4 位，并将逐元素索引加载缩放因子改为 `[BLOCK_N, 4]` 紧凑加载 + 原生 BF16 FMA 广播，128K INT4 吞吐从 `7.96 TFLOPS` 飙升至 **`24.95 TFLOPS`（3.13× 提速）**。
 5. **三大数值精度陷阱实证**：在 `16K` 大海捞针 + `20×` 通道离群值下，若顺手量化共享解耦 `k_rope` 至 INT4，Top-1 命中率暴跌至 **`60.9%`**（Rel-L2 飙至 `21.0%`）；严格保持 `k_rope` 为 BF16 则可稳住 `90.6%–100.0%`；`G=64` 为每 Token 仅增 `28 B` 换取 `2.47×` 误差下降的帕累托甜点；FP32 权重吸收与在线 Softmax 累加可将误差稳定压低 **`3×`**（`0.84% → 0.27%`）。
+6. **Prefill 与 Decode 矩阵吸收临界拐点实测**：理论解析拐点 $q^*(L) = \frac{512L}{512 + 3L} \to 170.7$；RTX 5060 Ti 在 `L=4096` 实测 `q_len=1`（`18.52×`）与 `q_len=4`（MTP-4，`18.94×`）吸收式绝对占优，在 **`q_len=128`** 处发生硬件反转（`7.531 ms` vs `9.053 ms`），到 `q_len=1024` 时未吸收反超 **`2.75×`**。
 
 ![Roofline Analysis](figures/fig2_rtx5060ti_roofline_analysis.png)
 
@@ -50,7 +51,8 @@ triton_flash_mla_rtx50/
 ├── benchmarks/
 │   ├── bench_hardware_roofline.py     # 实验 1：GPU Roofline 实测标定
 │   ├── bench_mla_scaling.py           # 实验 2：分块/Split-KV 消融 + 1K~128K (B=1/B=8) 压测
-│   ├── bench_precision_traps.py       # 实验 3：三大数值精度陷阱量化审计
+│   ├── bench_prefill_crossover.py     # 实验 3：Prefill vs Decode 矩阵吸收临界拐点实测
+│   ├── bench_precision_traps.py       # 实验 4：三大数值精度陷阱量化审计
 │   └── plot_figures.py                # 300 DPI 顶刊级五组多子图生成器
 ├── results/                           # 全部原始实测 JSON 日志
 └── figures/                           # 全部 5 张 300 DPI 实测图
@@ -69,8 +71,9 @@ python tests/test_flash_mla_correctness.py
 # 2. 实测当前 GPU 的 GDDR/HBM 带宽与 BF16/FP8 Roofline 屋顶
 python benchmarks/bench_hardware_roofline.py
 
-# 3. 跑完分块/Split-KV 消融及 1K->128K 全系列性能基准
+# 3. 跑完分块/Split-KV 消融、1K->128K 全系列性能基准与 Prefill 临界拐点
 python benchmarks/bench_mla_scaling.py
+python benchmarks/bench_prefill_crossover.py
 
 # 4. 跑完三大数值精度陷阱审计（RoPE 量化崩塌 / 分组粒度 / BF16 吸收漂移）
 python benchmarks/bench_precision_traps.py
