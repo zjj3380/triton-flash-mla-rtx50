@@ -1,0 +1,5 @@
+torch>=2.6.0
+triton-windows>=3.2.0; platform_system == "Windows"
+triton>=3.2.0; platform_system != "Windows"
+matplotlib>=3.8.0
+numpy>=1.26.0
