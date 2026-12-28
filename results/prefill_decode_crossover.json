@@ -1,0 +1,92 @@
+[
+  {
+    "q_len": 1,
+    "seq_len": 4096,
+    "flops_unabs_g": 137.77,
+    "flops_abs_g": 1.17,
+    "ms_unabs_cudnn9": 5.641,
+    "ms_abs_eager": 0.305,
+    "speedup_abs_vs_unabs": 18.52,
+    "winner": "Absorbed"
+  },
+  {
+    "q_len": 4,
+    "seq_len": 4096,
+    "flops_unabs_g": 138.78,
+    "flops_abs_g": 4.7,
+    "ms_unabs_cudnn9": 5.48,
+    "ms_abs_eager": 0.289,
+    "speedup_abs_vs_unabs": 18.94,
+    "winner": "Absorbed"
+  },
+  {
+    "q_len": 16,
+    "seq_len": 4096,
+    "flops_unabs_g": 142.81,
+    "flops_abs_g": 18.79,
+    "ms_unabs_cudnn9": 5.511,
+    "ms_abs_eager": 1.076,
+    "speedup_abs_vs_unabs": 5.12,
+    "winner": "Absorbed"
+  },
+  {
+    "q_len": 32,
+    "seq_len": 4096,
+    "flops_unabs_g": 148.18,
+    "flops_abs_g": 37.58,
+    "ms_unabs_cudnn9": 5.55,
+    "ms_abs_eager": 2.257,
+    "speedup_abs_vs_unabs": 2.46,
+    "winner": "Absorbed"
+  },
+  {
+    "q_len": 64,
+    "seq_len": 4096,
+    "flops_unabs_g": 158.91,
+    "flops_abs_g": 75.16,
+    "ms_unabs_cudnn9": 6.138,
+    "ms_abs_eager": 4.683,
+    "speedup_abs_vs_unabs": 1.31,
+    "winner": "Absorbed"
+  },
+  {
+    "q_len": 128,
+    "seq_len": 4096,
+    "flops_unabs_g": 180.39,
+    "flops_abs_g": 150.32,
+    "ms_unabs_cudnn9": 7.531,
+    "ms_abs_eager": 9.053,
+    "speedup_abs_vs_unabs": 0.83,
+    "winner": "Unabsorbed"
+  },
+  {
+    "q_len": 256,
+    "seq_len": 4096,
+    "flops_unabs_g": 223.34,
+    "flops_abs_g": 300.65,
+    "ms_unabs_cudnn9": 10.102,
+    "ms_abs_eager": 18.514,
+    "speedup_abs_vs_unabs": 0.55,
+    "winner": "Unabsorbed"
+  },
+  {
+    "q_len": 512,
+    "seq_len": 4096,
+    "flops_unabs_g": 309.24,
+    "flops_abs_g": 601.3,
+    "ms_unabs_cudnn9": 15.77,
+    "ms_abs_eager": 36.574,
+    "speedup_abs_vs_unabs": 0.43,
+    "winner": "Unabsorbed"
+  },
+  {
+    "q_len": 1024,
+    "seq_len": 4096,
+    "flops_unabs_g": 481.04,
+    "flops_abs_g": 1202.59,
+    "ms_unabs_cudnn9": 26.726,
+    "ms_abs_eager": 73.48,
+    "speedup_abs_vs_unabs": 0.36,
+    "winner": "Unabsorbed"
+  }
+]
